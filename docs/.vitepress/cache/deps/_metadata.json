@@ -1,0 +1,46 @@
+{
+  "hash": "3250f27b",
+  "configHash": "0d57d2c9",
+  "lockfileHash": "daeef0c5",
+  "browserHash": "25ddd5c8",
+  "optimized": {
+    "vue": {
+      "src": "../../../../node_modules/vue/dist/vue.runtime.esm-bundler.js",
+      "file": "vue.js",
+      "fileHash": "dcb195c0",
+      "needsInterop": false
+    },
+    "vitepress > @vue/devtools-api": {
+      "src": "../../../../node_modules/@vue/devtools-api/dist/index.js",
+      "file": "vitepress___@vue_devtools-api.js",
+      "fileHash": "ea7f584f",
+      "needsInterop": false
+    },
+    "vitepress > @vueuse/core": {
+      "src": "../../../../node_modules/@vueuse/core/index.mjs",
+      "file": "vitepress___@vueuse_core.js",
+      "fileHash": "8a1035d5",
+      "needsInterop": false
+    },
+    "@govtechsg/sgds-web-component": {
+      "src": "../../../../node_modules/@govtechsg/sgds-web-component/index.js",
+      "file": "@govtechsg_sgds-web-component.js",
+      "fileHash": "053e27b8",
+      "needsInterop": false
+    },
+    "gsap": {
+      "src": "../../../../node_modules/gsap/index.js",
+      "file": "gsap.js",
+      "fileHash": "9b3a2d10",
+      "needsInterop": false
+    }
+  },
+  "chunks": {
+    "chunk-O6EOGSKJ": {
+      "file": "chunk-O6EOGSKJ.js"
+    },
+    "chunk-V6TY7KAL": {
+      "file": "chunk-V6TY7KAL.js"
+    }
+  }
+}
