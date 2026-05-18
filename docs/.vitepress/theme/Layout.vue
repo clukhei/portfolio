@@ -52,10 +52,10 @@ function handleNavClick(href) {
 
 <template>
   <div ref="navRef" class="sgds:h-[48px] sgds:flex sgds:items-center sgds:justify-end sgds:px-component-md sgds:bg-fixed-dark">
-    <div class="sgds:flex sgds:gap-md nav-links">
-      <span @click="handleNavClick('/')">Home</span>
-      <span @click="handleNavClick('/#work')">Work</span>
-      <span @click="handleNavClick('/#contact')">Contact</span>
+    <div class="sgds:flex sgds:gap-md">
+      <span style="cursor: pointer; color: #fff;" @click="handleNavClick('/')">Home</span>
+      <span style="cursor: pointer; color: #fff;" @click="handleNavClick('/#work')">Work</span>
+      <span style="cursor: pointer; color: #fff;" @click="handleNavClick('/#contact')">Contact</span>
     </div>
   </div>
   <BlogLayout v-if="frontmatter.layout === 'blog'" :key="route.path" />
@@ -65,12 +65,4 @@ function handleNavClick(href) {
 <style>
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap");
 
-.nav-links span {
-  cursor: pointer;
-  color: var(--sgds-fixed-light);
-  font-size: var(--sgds-font-size-link-md);
-}
-.nav-links span:hover {
-  opacity: 0.7;
-}
 </style>
