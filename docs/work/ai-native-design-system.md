@@ -9,7 +9,7 @@ nextLink: /work/empower-designers
 ---
 
 <div class="sgds:flex sgds:items-center sgds:gap-xs sgds:mb-layout-sm">
-  <img src="/portfolio/assets/github.svg" alt="GitHub" width="16" height="16" />
+  <img src="../assets/github.svg" alt="GitHub" width="16" height="16" />
   <sgds-link tone="neutral"><a href="https://github.com/GovTechSG/sgds-web-component/tree/master/skills" target="_blank">View skills</a></sgds-link>
 </div>
 
