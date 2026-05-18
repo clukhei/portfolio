@@ -3,8 +3,9 @@ layout: blog
 title: Code library
 description: Centralised code repository powering reusable components across government digital services.
 category: Components
-prevTitle: Building AI-native design system
-prevLink: /portfolio/ai-native-design-system
+image: /images/code-library.png
+prevTitle: Empower designers to ship code
+prevLink: /portfolio/empower-designers
 nextTitle: Storybook
 nextLink: /portfolio/storybook
 ---

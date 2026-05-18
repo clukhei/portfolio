@@ -3,8 +3,9 @@ layout: blog
 title: Building AI-native design system
 description: Exploring how AI can augment design system workflows, from component generation to automated accessibility checks.
 category: Artificial Intelligence
-nextTitle: Code library
-nextLink: /portfolio/code-library
+image: /images/ai-native-design-system.jpg
+nextTitle: Empower designers to ship code
+nextLink: /portfolio/empower-designers
 ---
 
 <div class="sgds:flex sgds:items-center sgds:gap-xs sgds:mb-layout-sm">
@@ -14,9 +15,9 @@ nextLink: /portfolio/code-library
 
 ## The why
 
-I took on the designer crunch in our department, specifically, how AI could help designers prototype faster and more accurately within our design system. I came in with little AI knowledge, but a meeting I stumbled into changed that. It introduced me to agent skills, and that became the spark.
+Our department had a designer crunch. The question was whether AI could help designers prototype faster and more accurately within our design system — and I volunteered to find out. I came in with little AI knowledge. But a meeting I stumbled into changed everything, introducing me to agent skills and setting the direction for everything that followed.
 
-The idea took shape quickly: transform everything in the design system into something an AI agent could actually use. Foundations, colours, spacing, design tokens, component APIs, CSS class tokens, usage patterns, all of it. The goal was to cut the time product designers and developers spend just learning the system, so they could spend it building instead.
+The idea was straightforward: take everything in the design system and transform it into something an AI agent could actually use. Foundations, colours, spacing, design tokens, component APIs, CSS class tokens, usage patterns — all of it. The goal was simple. Cut the time designers and developers spend learning the system, so they can spend it building.
 
 ## The how
 

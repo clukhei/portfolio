@@ -8,9 +8,9 @@ const { frontmatter } = useData();
 <template>
   <div class="sgds:h-[48px] sgds:flex sgds:items-center sgds:justify-end sgds:px-component-md sgds:bg-fixed-dark">
     <div class="sgds:flex sgds:gap-md">
-      <sgds-link tone="fixed-light"><a href="/">Work</a></sgds-link>
-      <sgds-link tone="fixed-light"><a href="#">Blog</a></sgds-link>
-      <sgds-link tone="fixed-light"><a href="#">Contact</a></sgds-link>
+      <sgds-link tone="fixed-light"><a href="/">Home</a></sgds-link>
+      <sgds-link tone="fixed-light"><a href="/#work">Work</a></sgds-link>
+      <sgds-link tone="fixed-light"><a href="/#contact">Contact</a></sgds-link>
     </div>
   </div>
   <BlogLayout v-if="frontmatter.layout === 'blog'" />

@@ -3,10 +3,11 @@ layout: blog
 title: Software testing
 description: Visual regression, accessibility audits, and unit testing for web components.
 category: Testing
+image: /images/testing.jpg
 prevTitle: Storybook
 prevLink: /portfolio/storybook
-nextTitle: Empower designers to ship code
-nextLink: /portfolio/empower-designers
+nextTitle: T. brucei parasite cell movement with Pretext library
+nextLink: /portfolio/tbrucei-cell-movement
 ---
 
 ## The why

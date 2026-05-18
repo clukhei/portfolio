@@ -3,6 +3,7 @@ layout: blog
 title: Storybook
 description: Interactive component documentation and testing environment for the SGDS web component library.
 category: Components
+image: /images/storybook.png
 prevTitle: Code library
 prevLink: /portfolio/code-library
 nextTitle: Software testing

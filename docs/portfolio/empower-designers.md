@@ -3,10 +3,11 @@ layout: blog
 title: Empower designers to ship code
 description: Central hub for design guidelines, tokens, and component usage documentation for Singapore government digital services.
 category: Designer Experience
-prevTitle: Software testing
-prevLink: /portfolio/software-testing
-nextTitle: T. brucei parasite cell movement with Pretext library
-nextLink: /portfolio/tbrucei-cell-movement
+image: /images/design-system-portal.png
+prevTitle: Building AI-native design system
+prevLink: /portfolio/ai-native-design-system
+nextTitle: Code library
+nextLink: /portfolio/code-library
 ---
 
 <div class="sgds:flex sgds:items-center sgds:gap-xs sgds:mb-layout-sm">
