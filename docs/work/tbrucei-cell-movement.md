@@ -5,7 +5,7 @@ description: Visualising and analysing Trypanosoma brucei cell motility patterns
 category: Creative Exploration
 image: /images/tbrucei-cell-movement.png
 prevTitle: Software testing
-prevLink: /portfolio/software-testing
+prevLink: /work/software-testing
 ---
 
 <div class="sgds:flex sgds:items-center sgds:gap-xs sgds:mb-layout-sm">

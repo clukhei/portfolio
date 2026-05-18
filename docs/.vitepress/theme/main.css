@@ -5,3 +5,11 @@
 :root {
   --sgds-bg-overlay: oklch(from var(--sgds-gray-1100) l c h / 0.7);
 }
+
+sgds-image-card {
+  transition: transform 0.25s ease;
+}
+
+sgds-image-card:hover {
+  transform: translateY(-6px);
+}

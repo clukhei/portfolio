@@ -1,5 +1,5 @@
 <script setup>
-import { useData, useRouter } from "vitepress";
+import { useData, useRouter, withBase } from "vitepress";
 import { ref, onMounted, nextTick } from "vue";
 import gsap from "gsap";
 import { transitionState } from "./transition";
@@ -7,23 +7,40 @@ import { transitionState } from "./transition";
 const { frontmatter } = useData();
 const router = useRouter();
 
+function handleNavClick(event, href) {
+  event.preventDefault();
+  transitionState.direction = "nav";
+  transitionState.active = false;
+  transitionState.cardImageRect = null;
+  router.go(withBase(href));
+}
+
 const heroRef = ref(null);
 const categoryRef = ref(null);
 const titleRef = ref(null);
 const descRef = ref(null);
 const contentRef = ref(null);
 const overlayRef = ref(null);
+const pageRef = ref(null);
 const isAnimating = ref(false);
 
-function handleNavClick(event, href, direction) {
-  event.preventDefault();
-  transitionState.direction = direction;
-  transitionState.active = false;
-  transitionState.cardImageRect = null;
-  router.go(href);
-}
-
 onMounted(async () => {
+  // Handle nav link transition (simple fade in)
+  if (transitionState.direction) {
+    transitionState.direction = null;
+    window.scrollTo(0, 0);
+    await nextTick();
+    const pageEl = pageRef.value;
+    if (pageEl) {
+      gsap.fromTo(
+        pageEl,
+        { opacity: 0, y: 20 },
+        { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }
+      );
+    }
+    return;
+  }
+
   if (!transitionState.active) return;
 
   isAnimating.value = true;
@@ -143,12 +160,12 @@ onMounted(async () => {
 </script>
 
 <template>
-  <section class="sgds:bg-default sgds:py-layout-lg">
+  <section ref="pageRef" class="sgds:bg-default sgds:py-layout-lg">
     <div class="sgds-container">
       <!-- Breadcrumb -->
       <sgds-breadcrumb>
-        <sgds-breadcrumb-item><a href="/">Home</a></sgds-breadcrumb-item>
-        <sgds-breadcrumb-item><a href="/#portfolio">Portfolio</a></sgds-breadcrumb-item>
+        <sgds-breadcrumb-item><a :href="withBase('/')">Home</a></sgds-breadcrumb-item>
+        <sgds-breadcrumb-item><a :href="withBase('/') + '#work'">Work</a></sgds-breadcrumb-item>
         <sgds-breadcrumb-item isActive>{{ frontmatter.title }}</sgds-breadcrumb-item>
       </sgds-breadcrumb>
 
@@ -156,7 +173,7 @@ onMounted(async () => {
       <section
         ref="heroRef"
         class="sgds:flex sgds:items-end sgds:min-h-[400px] sgds:mt-layout-sm sgds:mb-layout-md sgds:rounded-md sgds:overflow-hidden"
-        :style="frontmatter.image ? `position: relative; background-image: url(${frontmatter.image}); background-size: cover; background-position: top;` : ''"
+        :style="frontmatter.image ? `position: relative; background-image: url(${withBase(frontmatter.image)}); background-size: cover; background-position: top;` : ''"
       >
         <div v-if="frontmatter.image" ref="overlayRef" class="sgds:bg-overlay" style="position: absolute; inset: 0;"></div>
 
@@ -182,9 +199,9 @@ onMounted(async () => {
 
       <!-- Navigation links -->
       <div class="sgds:mt-layout-md sgds:flex sgds:items-center sgds:justify-between">
-        <span v-if="frontmatter.prevTitle" class="nav-link" @click="handleNavClick($event, frontmatter.prevLink, 'left')">← {{ frontmatter.prevTitle }}</span>
+        <span v-if="frontmatter.prevTitle" class="nav-link" @click="handleNavClick($event, frontmatter.prevLink)">← {{ frontmatter.prevTitle }}</span>
         <span v-else></span>
-        <span v-if="frontmatter.nextTitle" class="nav-link" @click="handleNavClick($event, frontmatter.nextLink, 'right')">{{ frontmatter.nextTitle }} →</span>
+        <span v-if="frontmatter.nextTitle" class="nav-link" @click="handleNavClick($event, frontmatter.nextLink)">{{ frontmatter.nextTitle }} →</span>
       </div>
     </div>
   </section>

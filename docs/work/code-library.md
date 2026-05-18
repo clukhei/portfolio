@@ -5,10 +5,15 @@ description: Centralised code repository powering reusable components across gov
 category: Components
 image: /images/code-library.png
 prevTitle: Empower designers to ship code
-prevLink: /portfolio/empower-designers
+prevLink: /work/empower-designers
 nextTitle: Storybook
-nextLink: /portfolio/storybook
+nextLink: /work/storybook
 ---
+
+<div class="sgds:flex sgds:items-center sgds:gap-xs sgds:mb-layout-sm">
+  <img src="/portfolio/assets/github.svg" alt="GitHub" width="16" height="16" />
+  <sgds-link tone="neutral"><a href="https://github.com/GovTechSG/sgds-web-component" target="_blank">View repository</a></sgds-link>
+</div>
 
 ## What it is
 

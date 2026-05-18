@@ -5,9 +5,9 @@ description: Central hub for design guidelines, tokens, and component usage docu
 category: Designer Experience
 image: /images/design-system-portal.png
 prevTitle: Building AI-native design system
-prevLink: /portfolio/ai-native-design-system
+prevLink: /work/ai-native-design-system
 nextTitle: Code library
-nextLink: /portfolio/code-library
+nextLink: /work/code-library
 ---
 
 <div class="sgds:flex sgds:items-center sgds:gap-xs sgds:mb-layout-sm">

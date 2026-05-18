@@ -5,9 +5,9 @@ description: Visual regression, accessibility audits, and unit testing for web c
 category: Testing
 image: /images/testing.jpg
 prevTitle: Storybook
-prevLink: /portfolio/storybook
+prevLink: /work/storybook
 nextTitle: T. brucei parasite cell movement with Pretext library
-nextLink: /portfolio/tbrucei-cell-movement
+nextLink: /work/tbrucei-cell-movement
 ---
 
 ## The why

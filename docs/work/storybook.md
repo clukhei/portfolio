@@ -5,10 +5,14 @@ description: Interactive component documentation and testing environment for the
 category: Components
 image: /images/storybook.png
 prevTitle: Code library
-prevLink: /portfolio/code-library
+prevLink: /work/code-library
 nextTitle: Software testing
-nextLink: /portfolio/software-testing
+nextLink: /work/software-testing
 ---
+
+<div class="sgds:flex sgds:items-center sgds:gap-xs sgds:mb-layout-sm">
+  <sgds-link tone="neutral"><a href="https://webcomponent.designsystem.tech.gov.sg/" target="_blank">View the Storybook</a></sgds-link>
+</div>
 
 ## The problem
 

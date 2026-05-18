@@ -17,7 +17,7 @@ interface TransitionState {
   title: string;
   description: string;
   category: string;
-  direction: "left" | "right" | null;
+  direction: string | null;
 }
 
 export const transitionState = reactive<TransitionState>({
