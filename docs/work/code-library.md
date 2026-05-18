@@ -21,15 +21,13 @@ The code library is built on web components with design tokens (semantic and pri
 
 ## The why
 
-The problem started with teams running different tech stacks. I initially built a React library, but that proved unsustainable in the long run. Supporting multiple frameworks meant drift between each stack and too much maintenance overhead.
+The problem started with teams running different tech stacks. I initially built a React library, but that proved unsustainable in the long run. Supporting multiple frameworks meant drift between each stack and too much maintenance overhead.There was also the problem of developers overriding styles. React library components rendered in the light DOM and CSS specificity made it easy for anyone to break component styles.
 
-There was also the problem of developers overriding styles. Because the React library rendered in the light DOM, CSS specificity made it easy for anyone to break component styles.
-
-I found web components. Shadow DOM meant strict internal CSS that developers cannot easily override. It also meant framework-agnostic delivery: one library, every stack.
+Web components solved those issues. Shadow DOM meant strict internal CSS that developers cannot easily override. It also meant framework-agnostic delivery: one library, every stack.
 
 ## Tailwind support
 
-Tailwind integration came earlier this year to improve developer experience. I also received recurring requests for a way to apply design tokens without writing custom CSS. The utility layer solved both.
+Tailwind integration support came in early 2026 to improve developer experience. I received recurring requests for a way to apply design tokens without writing custom CSS. The utility layer solved both.
 
 ## The AI effect
 

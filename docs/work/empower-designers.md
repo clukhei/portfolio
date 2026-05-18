@@ -16,4 +16,4 @@ nextLink: /work/code-library
 
 ## Introduction
 
-This site was vibe-coded by a designer using the agent skills I built. But my proudest moment was not finishing the tooling, it was seeing designers actually ship quality UI that holds true to the design system, without the usual friction. Watching that happen meant they could finally focus on what matters most: the business logic of the product.
+This site was vibe-coded by a designer using the agent skills I built. My proudest moment was seeing designers actually ship quality UI that holds true to the design system, without the usual friction. Watching that happen meant they could finally focus on what matters most: the business logic of the product.
