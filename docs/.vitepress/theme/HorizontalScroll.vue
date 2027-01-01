@@ -31,6 +31,7 @@ function getSnappedPanel() {
 
 function onWheel(e) {
   if (isMobile.value) return;
+  if (wrapperRef.value?.dataset.scrollLocked === "true") { e.preventDefault(); return; }
 
   const snappedPanel = getSnappedPanel();
 
@@ -52,9 +53,9 @@ function onWheel(e) {
     }
   }
 
-  // Default: horizontal scroll
+  // Default: horizontal scroll (both vertical and horizontal wheel input)
   e.preventDefault();
-  wrapperRef.value.scrollLeft += e.deltaY;
+  wrapperRef.value.scrollLeft += e.deltaY + e.deltaX;
 }
 
 onMounted(() => {

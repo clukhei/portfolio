@@ -14,9 +14,9 @@
       <!-- Right side: about (hidden initially) -->
       <div ref="rightRef" class="hero-right" style="opacity: 0;">
         <div class="about-content">
-          <p ref="taglineRef" class="sgds:text-heading-md sgds:font-semibold sgds:tracking-tight sgds:mb-md" style="opacity: 0;">
+          <h2 ref="taglineRef" class="sgds:text-heading-xl sgds:font-bold sgds:leading-xl sgds:tracking-tight sgds:mb-xl" style="opacity: 0;">
             About
-          </p>
+          </h2>
           <p ref="bodyRef" class="sgds:text-body-lg sgds:leading-lg" style="opacity: 0;">
             Self-taught engineer with 5 years experience translating design systems to software libraries. I think in user experience where developers are my users — designing APIs, naming conventions, and migration paths for a design system that scales across government agencies. I do frontend web optimisations and build testing guardrails across every layer — visual regression, accessibility, unit, and end-to-end — for stable releases. Most recently, agentic development has expanded my audience beyond developers to designers, product managers, and non-technical stakeholders, all of whom now build with the system directly.
           </p>
@@ -42,12 +42,28 @@ const taglineRef = ref(null);
 const bodyRef = ref(null);
 
 onMounted(() => {
+  const hasHash = !!window.location.hash;
+
+  // If URL has a hash, skip animation and show final state
+  if (hasHash) {
+    gsap.set(leftRef.value, { width: "50%", justifyContent: "flex-start" });
+    gsap.set(rightRef.value, { width: "50%", opacity: 1 });
+    gsap.set(nameTextRef.value, { fontSize: "clamp(44px, 5vw, 64px)" });
+    gsap.set(taglineRef.value, { opacity: 1 });
+    gsap.set(bodyRef.value, { opacity: 1 });
+    window.dispatchEvent(new Event("nav-reveal"));
+    return;
+  }
+
   gsap.set(leftRef.value, { width: "100%", justifyContent: "center" });
   gsap.set(rightRef.value, { width: "0%", opacity: 0 });
 
   // Lock horizontal scroll until animation completes
   const wrapper = document.querySelector(".hs-wrapper");
-  if (wrapper) wrapper.style.overflow = "hidden";
+  if (wrapper) {
+    wrapper.style.overflow = "hidden";
+    wrapper.dataset.scrollLocked = "true";
+  }
 
   const gsapEnter = "power1.out";
   const gsapStandard = "power1.inOut";
@@ -55,7 +71,10 @@ onMounted(() => {
   const master = gsap.timeline({
     delay: 1,
     onComplete: () => {
-      if (wrapper) wrapper.style.overflow = "";
+      if (wrapper) {
+        wrapper.style.overflow = "";
+        wrapper.dataset.scrollLocked = "false";
+      }
     },
   });
 
@@ -96,7 +115,7 @@ onMounted(() => {
     justifyContent: "flex-start",
     duration: 1.4,
     ease: gsapEnter,
-    delay: 0.5,
+    delay: 0.15,
   });
   master.to(nameTextRef.value, {
     fontSize: "clamp(44px, 5vw, 64px)",
@@ -121,6 +140,9 @@ onMounted(() => {
     { opacity: 1, x: 0, duration: 1, ease: gsapEnter },
     "-=0.8"
   );
+
+  // Reveal nav after About finishes
+  master.call(() => window.dispatchEvent(new Event("nav-reveal")));
 });
 </script>
 

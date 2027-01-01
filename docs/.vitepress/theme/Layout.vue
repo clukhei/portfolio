@@ -74,11 +74,24 @@ onMounted(() => {
   }
 
   if (navRef.value) {
-    gsap.fromTo(
-      navRef.value,
-      { x: "-100%" },
-      { x: "0%", duration: 0.8, ease: "power3.out" }
-    );
+    gsap.set(navRef.value, { opacity: 0, y: -20 });
+    window.addEventListener("nav-reveal", () => {
+      gsap.to(navRef.value, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" });
+    }, { once: true });
+  }
+
+  // Handle hash on initial load / direct URL
+  const hash = window.location.hash?.slice(1);
+  if (hash) {
+    const wrapper = document.querySelector(".hs-wrapper");
+    const target = document.getElementById(hash);
+    if (wrapper && target) {
+      const panelLeft = target.closest(".hs-track > *")?.offsetLeft || 0;
+      // Wait for landing animation lock to clear, then scroll
+      setTimeout(() => {
+        wrapper.scrollLeft = panelLeft;
+      }, 100);
+    }
   }
 });
 
@@ -123,7 +136,7 @@ function handleNavClick(href) {
 </script>
 
 <template>
-  <div v-if="frontmatter.layout !== 'blog'" ref="bgColsRef" class="bg-columns">
+  <div v-show="frontmatter.layout !== 'blog'" ref="bgColsRef" class="bg-columns">
     <div class="bg-col bg-col-down" :style="{ backgroundImage: bgUrl, backgroundPosition: '45% 55%', backgroundSize: '3500%' }"></div>
     <div class="bg-col bg-col-up" :style="{ backgroundImage: bgUrl, backgroundPosition: '30% 40%', backgroundSize: '2500%' }"></div>
     <div class="bg-col bg-col-down" :style="{ backgroundImage: bgUrl, backgroundPosition: '10% 20%', backgroundSize: '800%' }"></div>
@@ -134,9 +147,8 @@ function handleNavClick(href) {
     <nav ref="navRef" class="site-nav">
       <span class="nav-link" @click="handleNavClick('/')">About</span>
       <span class="nav-link" @click="handleNavClick('/#work')">Work</span>
-      <span class="nav-link" @click="handleNavClick('/#articles')">Articles</span>
       <span class="nav-link" @click="handleNavClick('/#skills')">Skills</span>
-      <span class="nav-link" @click="handleNavClick('/#contact')">Contact</span>
+      <span class="nav-link" @click="handleNavClick('/#articles')">Articles & Contact</span>
     </nav>
   </div>
   <BlogLayout v-if="frontmatter.layout === 'blog'" :key="route.path" :class="'blog-page'" />

@@ -1,4 +1,4 @@
 ---
 ---
 
-<HorizontalScroll><LandingAnimation /><CardsBlock /><ArticlesSection /><SkillsSection /><ContactSection /></HorizontalScroll>
+<HorizontalScroll><LandingAnimation /><CardsBlock /><SkillsSection /><ArticlesSection /></HorizontalScroll>

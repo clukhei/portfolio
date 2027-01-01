@@ -8,6 +8,7 @@ const router = useRouter();
 const panelRef = ref(null);
 const cardsRef = ref(null);
 const activeIndex = ref(0);
+let scrollingByButton = false;
 
 const works = [
   { title: "AI-native design system", badge: "Artificial Intelligence", description: "Building agent skills that teach AI how to use a design system — from one monolithic skill to a modular architecture serving designers and developers.", image: "/images/ai-native-design-system.jpg", href: "/work/ai-native-design-system" },
@@ -24,24 +25,12 @@ function handleCardClick(event, href) {
   event.stopPropagation();
 
   const card = event.currentTarget;
-  const img = card.querySelector('img[slot="image"]');
-  const title = card.querySelector('span[slot="title"]');
-  const badge = card.querySelector("sgds-badge");
+  const title = card.querySelector('[slot="title"]');
 
-  if (img) {
-    const imgRect = img.getBoundingClientRect();
-    transitionState.cardImageRect = { top: imgRect.top, left: imgRect.left, width: imgRect.width, height: imgRect.height };
-    transitionState.image = img.src;
-  }
   if (title) {
     const titleRect = title.getBoundingClientRect();
     transitionState.cardTitleRect = { top: titleRect.top, left: titleRect.left, width: titleRect.width, height: titleRect.height };
     transitionState.title = title.textContent || "";
-  }
-  if (badge) {
-    const badgeRect = badge.getBoundingClientRect();
-    transitionState.cardCategoryRect = { top: badgeRect.top, left: badgeRect.left, width: badgeRect.width, height: badgeRect.height };
-    transitionState.category = badge.textContent || "";
   }
 
   transitionState.active = true;
@@ -49,7 +38,7 @@ function handleCardClick(event, href) {
 }
 
 function onCardsScroll() {
-  if (!cardsRef.value) return;
+  if (!cardsRef.value || scrollingByButton) return;
 
   const cards = cardsRef.value.querySelectorAll(".work-card");
   const containerTop = cardsRef.value.getBoundingClientRect().top;
@@ -85,9 +74,11 @@ function onPanelWheel(e) {
   const el = cardsRef.value;
   const atBottom = el.scrollTop + el.clientHeight >= el.scrollHeight - 2;
   const atTop = el.scrollTop <= 0;
+  const scrollingDown = e.deltaY > 0;
+  const scrollingUp = e.deltaY < 0;
 
   // At boundaries — let it bubble to horizontal scroll
-  if ((e.deltaY > 0 && atBottom) || (e.deltaY < 0 && atTop)) {
+  if ((scrollingDown && atBottom) || (scrollingUp && atTop)) {
     return;
   }
 
@@ -103,7 +94,15 @@ function scrollCards(direction) {
   const nextIndex = direction === 'down'
     ? Math.min(activeIndex.value + 1, works.length - 1)
     : Math.max(activeIndex.value - 1, 0);
-  cards[nextIndex]?.scrollIntoView({ behavior: "smooth", block: "center" });
+  activeIndex.value = nextIndex;
+  scrollingByButton = true;
+  const card = cards[nextIndex];
+  if (!card) return;
+  const containerRect = cardsRef.value.getBoundingClientRect();
+  const cardRect = card.getBoundingClientRect();
+  const targetScroll = cardsRef.value.scrollTop + (cardRect.top - containerRect.top);
+  cardsRef.value.scrollTo({ top: targetScroll, behavior: "smooth" });
+  setTimeout(() => { scrollingByButton = false; }, 500);
 }
 
 let observer = null;
@@ -154,7 +153,7 @@ onUnmounted(() => {
     <div class="sgds-container sgds:flex sgds:items-center work-inner">
       <!-- Left: heading + dynamic description -->
       <div class="work-left">
-        <h2 class="sgds:text-heading-xl sgds:font-bold sgds:leading-xl sgds:tracking-tight sgds:mb-md" >Work</h2>
+        <h2 class="sgds:text-heading-xl sgds:font-bold sgds:leading-xl sgds:tracking-tight sgds:mb-xl" >Work</h2>
         <sgds-badge variant="neutral" class="sgds:mb-md">{{ works[activeIndex].badge }}</sgds-badge>
         <p class="sgds:text-heading-md sgds:font-semibold sgds:tracking-tight sgds:mb-sm">{{ works[activeIndex].title }}</p>
         <p class="sgds:text-body-lg sgds:leading-lg description-text">{{ works[activeIndex].description }}</p>
@@ -165,23 +164,19 @@ onUnmounted(() => {
         </div>
       </div>
 
-      <!-- Right: scrollable image cards (no description, just image + title) -->
+      <!-- Right: scrollable typographic cards -->
       <div ref="cardsRef" class="work-right" @wheel="onPanelWheel">
         <div class="cards-list">
-          <sgds-image-card
+          <sgds-link
             v-for="(work, i) in works"
             :key="i"
             class="work-card"
-            stretchedLink
-            hideBorder
-            noPadding
+            tone="neutral"
+            :active="i === activeIndex"
             @click.capture.prevent.stop="handleCardClick($event, work.href)"
           >
-            <img slot="image" :alt="work.title" :src="withBase(work.image)" style="height: 200px; object-fit: cover;" />
-            <sgds-badge slot="image-badge" variant="neutral">{{ work.badge }}</sgds-badge>
-            <span slot="title">{{ work.title }}</span>
-            <sgds-link slot="footer"><a :href="work.href">View details <sgds-icon name="arrow-right"></sgds-icon></a></sgds-link>
-          </sgds-image-card>
+            <a :href="work.href"><span class="sgds:text-display-md sgds:font-bold sgds:tracking-tighter sgds:leading-2-xl">{{ work.title }}</span></a>
+          </sgds-link>
         </div>
       </div>
     </div>
@@ -192,7 +187,7 @@ onUnmounted(() => {
 .work-panel {
   position: relative;
   height: 100%;
-  overflow: hidden;
+  overflow: hidden !important;
 }
 
 .work-inner {
@@ -258,6 +253,7 @@ onUnmounted(() => {
 
 .cards-list .work-card {
   flex-shrink: 0;
+  display: block;
 }
 
 @media screen and (max-width: 767px) {

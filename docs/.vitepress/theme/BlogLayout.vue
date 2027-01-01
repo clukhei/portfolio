@@ -162,13 +162,6 @@ onMounted(async () => {
 <template>
   <section ref="pageRef" class="sgds:bg-default sgds:py-layout-lg">
     <div class="sgds-container">
-      <!-- Breadcrumb -->
-      <sgds-breadcrumb>
-        <sgds-breadcrumb-item><a :href="withBase('/')">Home</a></sgds-breadcrumb-item>
-        <sgds-breadcrumb-item><a :href="withBase('/') + '#work'">Work</a></sgds-breadcrumb-item>
-        <sgds-breadcrumb-item isActive>{{ frontmatter.title }}</sgds-breadcrumb-item>
-      </sgds-breadcrumb>
-
       <!-- Header with background image -->
       <section
         ref="heroRef"

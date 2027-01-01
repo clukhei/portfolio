@@ -58,7 +58,7 @@ html:has(.blog-page), html:has(.blog-page) body {
 }
 
 .blog-page {
-  padding-top: var(--sgds-layout-padding-lg);
+  padding-top: 100px;
 }
 
 /* ── Content above background columns ── */
