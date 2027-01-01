@@ -1,8 +1,23 @@
 <script setup>
+import { ref, onMounted, onUnmounted } from "vue";
 import { useRouter, withBase } from "vitepress";
+import gsap from "gsap";
 import { transitionState } from "./transition";
 
 const router = useRouter();
+const panelRef = ref(null);
+const cardsRef = ref(null);
+const activeIndex = ref(0);
+
+const works = [
+  { title: "AI-native design system", badge: "Artificial Intelligence", description: "Building agent skills that teach AI how to use a design system — from one monolithic skill to a modular architecture serving designers and developers.", image: "/images/ai-native-design-system.jpg", href: "/work/ai-native-design-system" },
+  { title: "Open source maintainer", badge: "Components", description: "Maintaining a 46-component web component library with design tokens, Tailwind integration, and framework wrappers for React, Vue, and Angular.", image: "/images/code-library.png", href: "/work/code-library" },
+  { title: "Storybook", badge: "Documentation", description: "Interactive component documentation and testing environment for the SGDS web component library.", image: "/images/storybook.png", href: "/work/storybook" },
+  { title: "Software testing", badge: "Quality Assurance", description: "Visual regression, accessibility audits, and unit testing for web components.", image: "/images/testing.jpg", href: "/work/software-testing" },
+  { title: "SSR and web performance", badge: "Web Performance", description: "Solving CLS, hydration mismatches, and framework compatibility for web components in production SSR environments.", image: "/images/code-library.png", href: "/work/ssr-web-performance" },
+  { title: "API design and DX", badge: "Developer Experience", description: "Naming conventions, breaking change strategy, and security-driven API decisions for a 46-component design system.", image: "/images/code-library.png", href: "/work/api-design" },
+  { title: "T. brucei Cell Movement", badge: "Creative Exploration", description: "Visualising and analysing Trypanosoma brucei cell motility patterns using the Pretext data processing library.", image: "/images/tbrucei-cell-movement.png", href: "/work/tbrucei-cell-movement" },
+];
 
 function handleCardClick(event, href) {
   event.preventDefault();
@@ -11,139 +26,258 @@ function handleCardClick(event, href) {
   const card = event.currentTarget;
   const img = card.querySelector('img[slot="image"]');
   const title = card.querySelector('span[slot="title"]');
-  const description = card.querySelector('span[slot="description"]');
   const badge = card.querySelector("sgds-badge");
 
   if (img) {
     const imgRect = img.getBoundingClientRect();
-    transitionState.cardImageRect = {
-      top: imgRect.top,
-      left: imgRect.left,
-      width: imgRect.width,
-      height: imgRect.height,
-    };
+    transitionState.cardImageRect = { top: imgRect.top, left: imgRect.left, width: imgRect.width, height: imgRect.height };
     transitionState.image = img.src;
   }
-
   if (title) {
     const titleRect = title.getBoundingClientRect();
-    transitionState.cardTitleRect = {
-      top: titleRect.top,
-      left: titleRect.left,
-      width: titleRect.width,
-      height: titleRect.height,
-    };
+    transitionState.cardTitleRect = { top: titleRect.top, left: titleRect.left, width: titleRect.width, height: titleRect.height };
     transitionState.title = title.textContent || "";
   }
-
-  if (description) {
-    const descRect = description.getBoundingClientRect();
-    transitionState.cardDescRect = {
-      top: descRect.top,
-      left: descRect.left,
-      width: descRect.width,
-      height: descRect.height,
-    };
-    transitionState.description = description.textContent || "";
-  }
-
   if (badge) {
     const badgeRect = badge.getBoundingClientRect();
-    transitionState.cardCategoryRect = {
-      top: badgeRect.top,
-      left: badgeRect.left,
-      width: badgeRect.width,
-      height: badgeRect.height,
-    };
+    transitionState.cardCategoryRect = { top: badgeRect.top, left: badgeRect.left, width: badgeRect.width, height: badgeRect.height };
     transitionState.category = badge.textContent || "";
   }
 
   transitionState.active = true;
   router.go(withBase(href));
 }
+
+function onCardsScroll() {
+  if (!cardsRef.value) return;
+
+  const cards = cardsRef.value.querySelectorAll(".work-card");
+  const containerTop = cardsRef.value.getBoundingClientRect().top;
+  const containerHeight = cardsRef.value.clientHeight;
+  const center = containerTop + containerHeight / 2;
+
+  let closest = 0;
+  let closestDist = Infinity;
+
+  cards.forEach((card, i) => {
+    const rect = card.getBoundingClientRect();
+    const cardCenter = rect.top + rect.height / 2;
+    const dist = Math.abs(cardCenter - center);
+    if (dist < closestDist) {
+      closestDist = dist;
+      closest = i;
+    }
+  });
+
+  activeIndex.value = closest;
+}
+
+function isPanelSettled() {
+  if (!panelRef.value) return false;
+  const rect = panelRef.value.getBoundingClientRect();
+  // Panel is settled when its left edge is within 2px of viewport left
+  return Math.abs(rect.left) < 2;
+}
+
+function onPanelWheel(e) {
+  if (!isPanelSettled() || !cardsRef.value) return;
+
+  const el = cardsRef.value;
+  const atBottom = el.scrollTop + el.clientHeight >= el.scrollHeight - 2;
+  const atTop = el.scrollTop <= 0;
+
+  // At boundaries — let it bubble to horizontal scroll
+  if ((e.deltaY > 0 && atBottom) || (e.deltaY < 0 && atTop)) {
+    return;
+  }
+
+  // Consume scroll and feed it to the cards
+  e.preventDefault();
+  e.stopPropagation();
+  el.scrollTop += e.deltaY;
+}
+
+function scrollCards(direction) {
+  if (!cardsRef.value) return;
+  const cards = cardsRef.value.querySelectorAll(".work-card");
+  const nextIndex = direction === 'down'
+    ? Math.min(activeIndex.value + 1, works.length - 1)
+    : Math.max(activeIndex.value - 1, 0);
+  cards[nextIndex]?.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+let observer = null;
+
+onMounted(() => {
+  cardsRef.value?.addEventListener("scroll", onCardsScroll, { passive: true });
+
+  // Animate cards in when panel scrolls into view
+  if (panelRef.value) {
+    const cards = panelRef.value.querySelectorAll(".work-card");
+    gsap.set(cards, { opacity: 0, y: 40 });
+
+    const revealCards = () => {
+      gsap.to(cards, {
+        opacity: 1,
+        y: 0,
+        duration: 0.6,
+        ease: "power1.out",
+        stagger: 0.08,
+      });
+    };
+
+    // Listen for horizontal scroll — trigger when panel left edge is near viewport
+    const wrapper = document.querySelector(".hs-wrapper");
+    if (wrapper) {
+      let revealed = false;
+      const checkReveal = () => {
+        if (revealed) return;
+        const rect = panelRef.value.getBoundingClientRect();
+        if (rect.left < window.innerWidth * 0.5) {
+          revealed = true;
+          revealCards();
+          wrapper.removeEventListener("scroll", checkReveal);
+        }
+      };
+      wrapper.addEventListener("scroll", checkReveal, { passive: true });
+    }
+  }
+});
+
+onUnmounted(() => {
+  cardsRef.value?.removeEventListener("scroll", onCardsScroll);
+});
 </script>
 
 <template>
-  <section class="sgds:bg-default sgds:py-layout-md">
-    <div class="sgds-container">
-      <h2 id="work" class="sgds:text-heading-xl sgds:font-bold sgds:leading-xl sgds:tracking-tight sgds:text-heading-default sgds:mb-layout-sm">Work</h2>
-      <!-- Design Systems -->
-      <h3 class="sgds:text-heading-lg sgds:font-bold sgds:leading-lg sgds:tracking-tight sgds:text-heading-default sgds:mb-xl">Design Systems</h3>
-      <div class="sgds-grid sgds:items-stretch sgds:mb-layout-md">
-        <div class="sgds-col-4 sgds-col-md-4 sgds-col-lg-4 sgds:flex sgds:flex-col">
-          <sgds-image-card stretchedLink hideBorder noPadding class="sgds:h-full" @click.capture.prevent.stop="handleCardClick($event, '/work/ai-native-design-system')">
-            <img slot="image" alt="Building AI-native design system" :src="withBase('/images/ai-native-design-system.jpg')" style="height: 225px; object-fit: cover;" />
-            <sgds-badge slot="image-badge" variant="neutral">Artificial Intelligence</sgds-badge>
-            <span slot="title">Building AI-native design system</span>
-            <span slot="description">Exploring how AI can augment design system workflows, from component generation to automated accessibility checks.</span>
-            <sgds-link slot="footer"><a href="/work/ai-native-design-system">View details <sgds-icon name="arrow-right"></sgds-icon></a></sgds-link>
-          </sgds-image-card>
-        </div>
-
-        <div class="sgds-col-4 sgds-col-md-4 sgds-col-lg-4 sgds:flex sgds:flex-col">
-          <sgds-image-card stretchedLink hideBorder noPadding class="sgds:h-full" @click.capture.prevent.stop="handleCardClick($event, '/work/empower-designers')">
-            <img slot="image" alt="Empower designers to ship code" :src="withBase('/images/design-system-portal.png')" style="height: 225px; object-fit: cover;" />
-            <sgds-badge slot="image-badge" variant="neutral">Designer Experience</sgds-badge>
-            <span slot="title">Empower designers to ship code</span>
-            <span slot="description">Central hub for design guidelines, tokens, and component usage documentation for Singapore government digital services.</span>
-            <sgds-link slot="footer"><a href="/work/empower-designers">View details <sgds-icon name="arrow-right"></sgds-icon></a></sgds-link>
-          </sgds-image-card>
-        </div>
-
-        <div class="sgds-col-4 sgds-col-md-4 sgds-col-lg-4 sgds:flex sgds:flex-col">
-          <sgds-image-card stretchedLink hideBorder noPadding class="sgds:h-full" @click.capture.prevent.stop="handleCardClick($event, '/work/code-library')">
-            <img slot="image" alt="Code Library" :src="withBase('/images/code-library.png')" style="height: 225px; object-fit: cover;" />
-            <sgds-badge slot="image-badge" variant="neutral">Components</sgds-badge>
-            <span slot="title">Code Library</span>
-            <span slot="description">Centralised code repository powering reusable components across government digital services.</span>
-            <sgds-link slot="footer"><a href="/work/code-library">View details <sgds-icon name="arrow-right"></sgds-icon></a></sgds-link>
-          </sgds-image-card>
-        </div>
-
-        <div class="sgds-col-4 sgds-col-md-4 sgds-col-lg-4 sgds:flex sgds:flex-col">
-          <sgds-image-card stretchedLink hideBorder noPadding class="sgds:h-full" @click.capture.prevent.stop="handleCardClick($event, '/work/storybook')">
-            <img slot="image" alt="Storybook" :src="withBase('/images/storybook.png')" style="height: 225px; object-fit: cover;" />
-            <sgds-badge slot="image-badge" variant="neutral">Documentation</sgds-badge>
-            <span slot="title">Storybook</span>
-            <span slot="description">Interactive component documentation and testing environment for the SGDS web component library.</span>
-            <sgds-link slot="footer"><a href="/work/storybook">View details <sgds-icon name="arrow-right"></sgds-icon></a></sgds-link>
-          </sgds-image-card>
-        </div>
-
-        <div class="sgds-col-4 sgds-col-md-4 sgds-col-lg-4 sgds:flex sgds:flex-col">
-          <sgds-image-card stretchedLink hideBorder noPadding class="sgds:h-full" @click.capture.prevent.stop="handleCardClick($event, '/work/software-testing')">
-            <img slot="image" alt="Software testing" :src="withBase('/images/testing.jpg')" style="height: 225px; object-fit: cover;" />
-            <sgds-badge slot="image-badge" variant="neutral">Quality Assurance</sgds-badge>
-            <span slot="title">Software testing</span>
-            <span slot="description">Visual regression, accessibility audits, and unit testing for web components.</span>
-            <sgds-link slot="footer"><a href="/work/software-testing">View details <sgds-icon name="arrow-right"></sgds-icon></a></sgds-link>
-          </sgds-image-card>
+  <section id="work" ref="panelRef" class="work-panel sgds:flex sgds:items-center" @wheel="onPanelWheel">
+    <div class="sgds-container sgds:flex sgds:items-center work-inner">
+      <!-- Left: heading + dynamic description -->
+      <div class="work-left">
+        <h2 class="sgds:text-heading-xl sgds:font-bold sgds:leading-xl sgds:tracking-tight sgds:mb-md" >Work</h2>
+        <sgds-badge variant="neutral" class="sgds:mb-md">{{ works[activeIndex].badge }}</sgds-badge>
+        <p class="sgds:text-heading-md sgds:font-semibold sgds:tracking-tight sgds:mb-sm">{{ works[activeIndex].title }}</p>
+        <p class="sgds:text-body-lg sgds:leading-lg description-text">{{ works[activeIndex].description }}</p>
+        <div class="work-controls">
+          <sgds-icon-button variant="ghost" tone="neutral" name="chevron-left" ariaLabel="Previous project" @click="scrollCards('up')"></sgds-icon-button>
+          <span class="work-counter sgds:text-body-subtle">{{ activeIndex + 1 }} / {{ works.length }}</span>
+          <sgds-icon-button variant="ghost" tone="neutral" name="chevron-right" ariaLabel="Next project" @click="scrollCards('down')"></sgds-icon-button>
         </div>
       </div>
 
-      <!-- Creative Exploration -->
-      <h3 class="sgds:text-heading-lg sgds:font-bold sgds:leading-lg sgds:tracking-tight sgds:text-heading-default sgds:mb-xl">Creative Exploration</h3>
-      <div class="sgds-grid sgds:items-stretch">
-        <div class="sgds-col-4 sgds-col-md-4 sgds-col-lg-4 sgds:flex sgds:flex-col">
-          <sgds-image-card stretchedLink hideBorder noPadding class="sgds:h-full" @click.capture.prevent.stop="handleCardClick($event, '/work/tbrucei-cell-movement')">
-            <img slot="image" alt="T. brucei parasite cell movement" :src="withBase('/images/tbrucei-cell-movement.png')" style="height: 225px; object-fit: cover;" />
-            <sgds-badge slot="image-badge" variant="neutral">Creative Exploration</sgds-badge>
-            <span slot="title">T. brucei Parasite Cell Movement with Pretext Library</span>
-            <span slot="description">Visualising and analysing Trypanosoma brucei cell motility patterns using the Pretext data processing library.</span>
-            <sgds-link slot="footer"><a href="/work/tbrucei-cell-movement">View details <sgds-icon name="arrow-right"></sgds-icon></a></sgds-link>
+      <!-- Right: scrollable image cards (no description, just image + title) -->
+      <div ref="cardsRef" class="work-right" @wheel="onPanelWheel">
+        <div class="cards-list">
+          <sgds-image-card
+            v-for="(work, i) in works"
+            :key="i"
+            class="work-card"
+            stretchedLink
+            hideBorder
+            noPadding
+            @click.capture.prevent.stop="handleCardClick($event, work.href)"
+          >
+            <img slot="image" :alt="work.title" :src="withBase(work.image)" style="height: 200px; object-fit: cover;" />
+            <sgds-badge slot="image-badge" variant="neutral">{{ work.badge }}</sgds-badge>
+            <span slot="title">{{ work.title }}</span>
+            <sgds-link slot="footer"><a :href="work.href">View details <sgds-icon name="arrow-right"></sgds-icon></a></sgds-link>
           </sgds-image-card>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sgds:bg-default sgds:py-layout-md">
-    <div class="sgds-container">
-      <h2 id="contact" class="sgds:text-heading-xl sgds:font-bold sgds:leading-xl sgds:tracking-tight sgds:text-heading-default sgds:mb-xl">Contact</h2>
-      <div class="sgds:flex sgds:gap-md sgds:items-center">
-        <sgds-link tone="neutral"><a href="https://www.linkedin.com/in/lu-khei-chong-709544b6" rel="noopener" style="display: inline-flex;"><sgds-icon name="linkedin" size="xl" style="pointer-events: none;"></sgds-icon></a></sgds-link>
-        <sgds-link tone="neutral"><a href="https://medium.com/@clukhei" rel="noopener" style="display: inline-flex;"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="currentColor" style="pointer-events: none;"><path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/></svg></a></sgds-link>
       </div>
     </div>
   </section>
 </template>
+
+<style scoped>
+.work-panel {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+}
+
+.work-inner {
+  height: 100%;
+  gap: 48px;
+  align-items: flex-start;
+  padding-top: 200px;
+}
+
+.work-left {
+  width: 50%;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 48px;
+  padding-bottom: 100px;
+  border-radius: 16px;
+}
+
+.description-text {
+  transition: opacity 0.3s ease;
+}
+
+.work-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: absolute;
+  bottom: 48px;
+  right: 48px;
+}
+
+.work-counter {
+  font-size: 13px;
+  font-family: var(--sgds-font-family-subtitle);
+  min-width: 40px;
+  text-align: center;
+}
+
+.work-right {
+  width: 50%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+}
+
+.work-right::-webkit-scrollbar {
+  display: none;
+}
+
+.cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-bottom: 50vh;
+}
+
+.cards-list .work-card {
+  flex-shrink: 0;
+}
+
+@media screen and (max-width: 767px) {
+  .work-inner {
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .work-left, .work-right {
+    width: 100% !important;
+    height: auto;
+  }
+
+  .work-right {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .cards-list {
+    padding: 0;
+  }
+}
+</style>

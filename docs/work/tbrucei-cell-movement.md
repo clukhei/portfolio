@@ -4,8 +4,8 @@ title: T. brucei parasite cell movement with Pretext library
 description: Visualising and analysing Trypanosoma brucei cell motility patterns using the Pretext data processing library.
 category: Creative Exploration
 image: /images/tbrucei-cell-movement.png
-prevTitle: Software testing
-prevLink: /work/software-testing
+prevTitle: API design and developer experience
+prevLink: /work/api-design
 ---
 
 <div class="sgds:flex sgds:items-center sgds:gap-xs sgds:mb-layout-sm">

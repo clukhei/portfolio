@@ -1,11 +1,30 @@
 <template>
-  <div ref="nameRef" class="sgds:min-h-screen sgds:flex sgds:items-center sgds:justify-center" style="opacity: 0;">
-    <div class="sgds-container sgds:text-center">
-      <h1 class="landing-name sgds:font-bold sgds:tracking-tighter">Chong Lu Khei</h1>
-      <div ref="titleRowRef" class="title-row">
-        <RotatingTitle />
+  <div class="hero-panel sgds:flex sgds:items-center">
+    <div class="sgds-container sgds:flex sgds:items-center hero-inner">
+      <!-- Left side: name + title -->
+      <div ref="leftRef" class="hero-left">
+        <div ref="nameRef" class="name-block">
+          <h1 class="landing-name sgds:font-bold sgds:tracking-tighter"><span ref="nameTextRef" class="name-reveal">Chong Lu Khei</span></h1>
+          <div ref="titleRowRef" class="title-row">
+            <span ref="titleTextRef" class="title-reveal"><RotatingTitle /></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right side: about (hidden initially) -->
+      <div ref="rightRef" class="hero-right" style="opacity: 0;">
+        <div class="about-content">
+          <p ref="taglineRef" class="sgds:text-heading-md sgds:font-semibold sgds:tracking-tight sgds:mb-md" style="opacity: 0;">
+            About
+          </p>
+          <p ref="bodyRef" class="sgds:text-body-lg sgds:leading-lg" style="opacity: 0;">
+            Self-taught engineer with 5 years experience translating design systems to software libraries. I think in user experience where developers are my users — designing APIs, naming conventions, and migration paths for a design system that scales across government agencies. I do frontend web optimisations and build testing guardrails across every layer — visual regression, accessibility, unit, and end-to-end — for stable releases. Most recently, agentic development has expanded my audience beyond developers to designers, product managers, and non-technical stakeholders, all of whom now build with the system directly.
+          </p>
+        </div>
       </div>
     </div>
+
+    <a class="hero-credit" href="https://unsplash.com/@flfrnd?utm_content=creditCopyText&utm_medium=referral&utm_source=unsplash" target="_blank" rel="noopener">Photo by FlyD on Unsplash</a>
   </div>
 </template>
 
@@ -13,79 +32,201 @@
 import { ref, onMounted } from "vue";
 import gsap from "gsap";
 
+const leftRef = ref(null);
+const rightRef = ref(null);
 const nameRef = ref(null);
+const nameTextRef = ref(null);
 const titleRowRef = ref(null);
+const titleTextRef = ref(null);
+const taglineRef = ref(null);
+const bodyRef = ref(null);
 
 onMounted(() => {
-  gsap.to(nameRef.value, {
-    opacity: 1,
-    duration: 1.2,
-    ease: "power2.out",
+  gsap.set(leftRef.value, { width: "100%", justifyContent: "center" });
+  gsap.set(rightRef.value, { width: "0%", opacity: 0 });
+
+  // Lock horizontal scroll until animation completes
+  const wrapper = document.querySelector(".hs-wrapper");
+  if (wrapper) wrapper.style.overflow = "hidden";
+
+  const gsapEnter = "power1.out";
+  const gsapStandard = "power1.inOut";
+
+  const master = gsap.timeline({
+    delay: 1,
+    onComplete: () => {
+      if (wrapper) wrapper.style.overflow = "";
+    },
   });
 
-  // Start with white text (invisible on white background)
-  gsap.set(titleRowRef.value, { color: "var(--sgds-fixed-light)" });
+  // Phase 1: Name + title reveal upward from baseline (same time)
+  gsap.set(titleTextRef.value, { yPercent: 100 });
 
-  // Snake-like background: grows from right, then shrinks from right
-  const tl = gsap.timeline({ delay: 0 });
-
-  // Background grows from right to left (text is white on red = visible)
-  tl.fromTo(
-    titleRowRef.value,
-    { backgroundSize: "0% 100%", backgroundPosition: "right" },
-    { backgroundSize: "100% 100%", duration: 0.8, ease: "power3.out" }
+  master.fromTo(nameTextRef.value,
+    { yPercent: 100 },
+    { yPercent: 0, duration: 0.8, ease: gsapEnter }
+  );
+  master.fromTo(titleTextRef.value,
+    { yPercent: 100 },
+    { yPercent: 0, duration: 0.8, ease: gsapEnter },
+    "<"
   );
 
-  // Background shrinks (tail follows to left)
-  tl.to(titleRowRef.value, {
+  // Snake bar sweeps (same time as name)
+  master.set(titleRowRef.value, { color: "var(--sgds-fixed-light)" }, "<");
+  master.fromTo(titleRowRef.value,
+    { backgroundSize: "0% 100%", backgroundPosition: "right" },
+    { backgroundSize: "100% 100%", duration: 0.6, ease: gsapStandard }, "<"
+  );
+  master.to(titleRowRef.value, {
     backgroundSize: "0% 100%",
     backgroundPosition: "left",
-    duration: 0.8,
-    ease: "power3.out",
+    duration: 0.6,
+    ease: gsapStandard,
   });
-
-  // Text transitions to black as bar leaves
-  tl.to(titleRowRef.value, {
+  master.to(titleRowRef.value, {
     color: "var(--sgds-body-default)",
-    duration: 0.4,
-    ease: "power2.out",
-  }, "-=0.6");
+    duration: 0.5,
+    ease: gsapEnter,
+  }, "-=0.4");
+
+  // Phase 2: Name drifts left, panel opens
+  master.to(leftRef.value, {
+    width: "50%",
+    justifyContent: "flex-start",
+    duration: 1.4,
+    ease: gsapEnter,
+    delay: 0.5,
+  });
+  master.to(nameTextRef.value, {
+    fontSize: "clamp(44px, 5vw, 64px)",
+    duration: 1.4,
+    ease: gsapEnter,
+  }, "<");
+  master.to(rightRef.value, {
+    width: "50%",
+    opacity: 1,
+    duration: 1.4,
+    ease: gsapEnter,
+  }, "<");
+
+  // Phase 3: About content slides in from right, staggered
+  master.fromTo(taglineRef.value,
+    { opacity: 0, x: 40 },
+    { opacity: 1, x: 0, duration: 1, ease: gsapEnter },
+    "-=0.6"
+  );
+  master.fromTo(bodyRef.value,
+    { opacity: 0, x: 40 },
+    { opacity: 1, x: 0, duration: 1, ease: gsapEnter },
+    "-=0.8"
+  );
 });
 </script>
 
 <style scoped>
+.hero-panel {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+}
+
+.hero-inner {
+  height: 100%;
+  align-items: center;
+}
+
+.hero-left {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  flex-shrink: 0;
+}
+
+.name-block {
+  width: 100%;
+}
+
+.hero-right {
+  display: flex;
+  align-items: flex-start;
+  height: 100%;
+  overflow: hidden;
+  flex-shrink: 0;
+  margin-top: 200px;
+}
+
+.about-content {
+  max-width: 560px;
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 48px;
+  border-radius: 16px;
+}
+
 .landing-name {
-  font-size: 88px;
+  font-size: clamp(64px, 10vw, 125px);
   line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  padding-bottom: 0.05em;
 }
 
-@media screen and (min-width: 1024px) {
-  .landing-name {
-    font-size: 115px;
-  }
-}
-
-@media screen and (min-width: 1440px) {
-  .landing-name {
-    font-size: 125px;
-  }
+.name-reveal,
+.title-reveal {
+  display: block;
+  will-change: transform;
 }
 
 .title-row {
-  position: relative;
-  width: 100vw;
-  height: 48px;
-  margin-left: calc(-50vw + 50%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-image: linear-gradient(oklch(from var(--sgds-danger-surface-default) l c h / 0.8), oklch(from var(--sgds-danger-surface-default) l c h / 0.8));
+  display: inline-block;
+  overflow: hidden;
+  background-image: linear-gradient(
+    oklch(from var(--sgds-primary-default) l c h / 0.85),
+    oklch(from var(--sgds-primary-default) l c h / 0.85)
+  );
   background-repeat: no-repeat;
   background-size: 0% 100%;
   color: var(--sgds-fixed-light);
+  padding: 4px 16px;
+  line-height: 1.4;
 }
 
 .title-row :deep(*) {
   color: inherit !important;
+}
+
+.hero-credit {
+  position: absolute;
+  bottom: 12px;
+  right: 16px;
+  font-size: 11px;
+  opacity: 0.3;
+  z-index: 1;
+  color: var(--sgds-body-default);
+}
+
+@media screen and (max-width: 767px) {
+  .hero-inner {
+    flex-direction: column;
+    justify-content: center;
+    gap: 32px;
+  }
+
+  .hero-left, .hero-right {
+    width: 100% !important;
+    height: auto;
+    justify-content: flex-start !important;
+  }
+
+  .landing-name {
+    font-size: 48px !important;
+    white-space: normal;
+  }
+
+  .about-content {
+    padding: 24px;
+  }
 }
 </style>

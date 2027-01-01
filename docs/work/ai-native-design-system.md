@@ -4,7 +4,7 @@ title: Building AI-native design system
 description: Exploring how AI can augment design system workflows, from component generation to automated accessibility checks.
 category: Artificial Intelligence
 image: /images/ai-native-design-system.jpg
-nextTitle: Empower designers to ship code
+nextTitle: Architecting agent skills in an ambiguous domain
 nextLink: /work/empower-designers
 ---
 

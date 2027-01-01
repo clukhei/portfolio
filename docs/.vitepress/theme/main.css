@@ -2,14 +2,79 @@
 @import "@govtechsg/sgds-web-component/css/sgds.css";
 @import "@govtechsg/sgds-web-component/css/utility.css";
 
+/* ── Brand colour: muted GFP green scale ── */
+:root {
+  --sgds-product-primary-100: #d0f5e0;
+  --sgds-product-primary-200: #a3ebc3;
+  --sgds-product-primary-300: #6fdda1;
+  --sgds-product-primary-400: #4bd48a;
+  --sgds-product-primary-500: #3ddc84;
+  --sgds-product-primary-600: #30b86d;
+  --sgds-product-primary-700: #259456;
+  --sgds-product-primary-800: #1b7040;
+  --sgds-product-primary-900: #114d2b;
+}
+
+/* ── Fonts: Plus Jakarta Sans + Space Mono ── */
+:root {
+  --sgds-font-family-brand: "Plus Jakarta Sans", system-ui, sans-serif;
+  --sgds-font-family-subtitle: "Space Mono", monospace;
+  --sgds-font-family-label: "Space Mono", monospace;
+  --sgds-font-family-code: "Space Mono", monospace;
+}
+
+/* ── Border radius: full pill for interactive elements ── */
+:root {
+  --sgds-interactive-border-radius: var(--sgds-border-radius-full);
+}
+
+/* ── Overlay for work detail hero ── */
 :root {
   --sgds-bg-overlay: oklch(from var(--sgds-gray-1100) l c h / 0.7);
 }
 
+/* ── Global: lock viewport (desktop) ── */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #fff;
+}
+
+@media screen and (max-width: 767px) {
+  html, body {
+    height: auto;
+    overflow: auto;
+  }
+}
+
+/* Unlock scroll for blog/work detail pages */
+html:has(.blog-page), html:has(.blog-page) body {
+  height: auto;
+  overflow: auto;
+}
+
+.blog-page {
+  padding-top: var(--sgds-layout-padding-lg);
+}
+
+/* ── Content above background columns ── */
+.VPContent,
+.hs-wrapper,
+.site-nav {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Card interactions ── */
 sgds-image-card {
-  transition: transform 0.25s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 sgds-image-card:hover {
   transform: translateY(-6px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
 }

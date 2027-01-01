@@ -1,77 +1,96 @@
 {
-  "version": 1,
   "skills": {
     "sgds-blocks": {
-      "source": "govtechsg/sgds-web-component",
-      "sourceType": "github",
+      "commit": "28071fd1f79d5f510cc4ce87437c969465fa17cf",
+      "computedHash": "d03b1d50875d130bdfa4906053ddfa826e2057d6b1d0d771eb8c3e86d81e975e",
       "skillPath": "skills/sgds-blocks/SKILL.md",
-      "computedHash": "13e72b3f4d47bc8ddbe8ee823fff6b3be67f4a5cc691310dc87aec3e378862dd"
+      "source": "GovTechSG/sgds-web-component",
+      "sourceType": "github"
     },
     "sgds-components": {
-      "source": "govtechsg/sgds-web-component",
-      "sourceType": "github",
+      "commit": "28071fd1f79d5f510cc4ce87437c969465fa17cf",
+      "computedHash": "d24f84b196a92dff047a997d44c9d4cc8135e3e6c45adf3cc6163af1935f60f4",
       "skillPath": "skills/sgds-components/SKILL.md",
-      "computedHash": "ff0d48f9630fe1eef160dcc9413d8911ff32ee211fa54cb6bb14cc04f35b1ccf"
+      "source": "GovTechSG/sgds-web-component",
+      "sourceType": "github"
     },
     "sgds-data-visualisation": {
-      "source": "govtechsg/sgds-web-component",
-      "sourceType": "github",
+      "commit": "28071fd1f79d5f510cc4ce87437c969465fa17cf",
+      "computedHash": "19a18838e05cf8bc77b2ed3e3f47f6bf7a980e8fb72c8de91a841c4ec0aa0b0c",
       "skillPath": "skills/sgds-data-visualisation/SKILL.md",
-      "computedHash": "c57b327ba1f534ea0f339fb76c4aef64c3778dd697e9e79ecffc74ae6a83e1da"
+      "source": "GovTechSG/sgds-web-component",
+      "sourceType": "github"
     },
     "sgds-forms": {
-      "source": "govtechsg/sgds-web-component",
-      "sourceType": "github",
+      "commit": "28071fd1f79d5f510cc4ce87437c969465fa17cf",
+      "computedHash": "bb056a4c571c35707c14242754093dad1ddf1b5e26155d07bc51eb4e2f8f3797",
       "skillPath": "skills/sgds-forms/SKILL.md",
-      "computedHash": "2c8a7c1014764269dc18024228861ba5746ff7f14829a4f5d1985baf4d868bc2"
+      "source": "GovTechSG/sgds-web-component",
+      "sourceType": "github"
     },
     "sgds-getting-started": {
-      "source": "govtechsg/sgds-web-component",
-      "sourceType": "github",
+      "commit": "28071fd1f79d5f510cc4ce87437c969465fa17cf",
+      "computedHash": "2f27e812c49ee15741d8800c89e3fc124b167cf896dbede70f32ec39b12f3260",
       "skillPath": "skills/sgds-getting-started/SKILL.md",
-      "computedHash": "db91ec394f4a8887fc18bb6a7c4b694dbd508261eef24d62e184c81a0ce27b05"
+      "source": "GovTechSG/sgds-web-component",
+      "sourceType": "github"
     },
     "sgds-layouts": {
-      "source": "govtechsg/sgds-web-component",
-      "sourceType": "github",
+      "commit": "28071fd1f79d5f510cc4ce87437c969465fa17cf",
+      "computedHash": "fb8016883d37b9cfd3e66bdfaadbf43115b62108830f2a18b5a859b4547549ff",
       "skillPath": "skills/sgds-layouts/SKILL.md",
-      "computedHash": "c705cf86c2ad542dffc3e33ba42a2bfd2e622f79d222e721d34ad4f7e5498b6e"
+      "source": "GovTechSG/sgds-web-component",
+      "sourceType": "github"
+    },
+    "sgds-migration": {
+      "commit": "28071fd1f79d5f510cc4ce87437c969465fa17cf",
+      "computedHash": "ed0ed582f6c28cac2245b08017d37d078e39a0829272a151dcb43859af4abc38",
+      "skillPath": "skills/sgds-migration/SKILL.md",
+      "source": "GovTechSG/sgds-web-component",
+      "sourceType": "github"
     },
     "sgds-patterns": {
-      "source": "govtechsg/sgds-web-component",
-      "sourceType": "github",
+      "commit": "28071fd1f79d5f510cc4ce87437c969465fa17cf",
+      "computedHash": "def7a8b6c1eb46427033f2c58af712b863ccdd85ccc713300c94bbd0cc164eb1",
       "skillPath": "skills/sgds-patterns/SKILL.md",
-      "computedHash": "eb35e9c3947941f3c3b8c976154a50449fc119055425df75607f23c6e3b55797"
+      "source": "GovTechSG/sgds-web-component",
+      "sourceType": "github"
     },
     "sgds-templates": {
-      "source": "govtechsg/sgds-web-component",
-      "sourceType": "github",
+      "commit": "28071fd1f79d5f510cc4ce87437c969465fa17cf",
+      "computedHash": "1c8762ffcd084afa811d313bc6cc42e34e4658e67c7ba70f20e80626ece145bb",
       "skillPath": "skills/sgds-templates/SKILL.md",
-      "computedHash": "266ab8c0103cb74b045ec8da370cb9e2f3cbeb07d33b83592d9d089145cc7534"
+      "source": "GovTechSG/sgds-web-component",
+      "sourceType": "github"
     },
     "sgds-theming": {
-      "source": "govtechsg/sgds-web-component",
-      "sourceType": "github",
+      "commit": "28071fd1f79d5f510cc4ce87437c969465fa17cf",
+      "computedHash": "fab6114418e40a74f1ebb72e31b1bee128a1b7608e41337a75b16ecc90145c3e",
       "skillPath": "skills/sgds-theming/SKILL.md",
-      "computedHash": "68bb8a1d43c6a5816beac980543d6f59fcfd852894a1d18853a0e6cc7a09a850"
+      "source": "GovTechSG/sgds-web-component",
+      "sourceType": "github"
     },
     "sgds-utilities": {
-      "source": "govtechsg/sgds-web-component",
-      "sourceType": "github",
+      "commit": "28071fd1f79d5f510cc4ce87437c969465fa17cf",
+      "computedHash": "606d9ae5acf8cc5c49905cf5845752c92ef7a1a2bea472b42a4223e784d14ae3",
       "skillPath": "skills/sgds-utilities/SKILL.md",
-      "computedHash": "61d0f336dc0b5a8bc7e0d64b1ca69cdb0f4c2ae81514c9360a119bf1dc60e441"
+      "source": "GovTechSG/sgds-web-component",
+      "sourceType": "github"
     },
     "sgds-workflow": {
-      "source": "govtechsg/sgds-web-component",
-      "sourceType": "github",
+      "commit": "28071fd1f79d5f510cc4ce87437c969465fa17cf",
+      "computedHash": "5d65f6300da9254b5d92ed3e45018270c6e4c2ef479ee9b7bbd3a51d885080ee",
       "skillPath": "skills/sgds-workflow/SKILL.md",
-      "computedHash": "0460b0dc149d43dde2078d2ac1ef70d019c2e8c7483d4aa1f619b69b3c31f3c4"
+      "source": "GovTechSG/sgds-web-component",
+      "sourceType": "github"
     },
     "sgds-writing": {
-      "source": "govtechsg/sgds-web-component",
-      "sourceType": "github",
+      "commit": "28071fd1f79d5f510cc4ce87437c969465fa17cf",
+      "computedHash": "00fcd10f7048982512087f80320ef7a31c3eacbfa6f14ffc78024896f629214c",
       "skillPath": "skills/sgds-writing/SKILL.md",
-      "computedHash": "ffc7f90c04faf04ae08fe1b9846428c77f3be9ac40bd83f5741a2685d1e6ab37"
+      "source": "GovTechSG/sgds-web-component",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }

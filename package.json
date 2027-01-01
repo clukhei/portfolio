@@ -12,7 +12,7 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@govtechsg/sgds-web-component": "^3.19.0",
+    "@govtechsg/sgds-web-component": "^3.34.0",
     "@tailwindcss/vite": "^4.3.0",
     "gsap": "^3.15.0",
     "tailwindcss": "^4.3.0",
