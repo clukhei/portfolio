@@ -139,6 +139,7 @@ onMounted(() => {
         }
       };
       wrapper.addEventListener("scroll", checkReveal, { passive: true });
+      checkReveal();
     }
   }
 });
@@ -158,9 +159,12 @@ onUnmounted(() => {
         <p class="sgds:text-heading-md sgds:font-semibold sgds:tracking-tight sgds:mb-sm">{{ works[activeIndex].title }}</p>
         <p class="sgds:text-body-lg sgds:leading-lg description-text">{{ works[activeIndex].description }}</p>
         <div class="work-controls">
-          <sgds-icon-button variant="ghost" tone="neutral" name="chevron-left" ariaLabel="Previous project" @click="scrollCards('up')"></sgds-icon-button>
-          <span class="work-counter sgds:text-body-subtle">{{ activeIndex + 1 }} / {{ works.length }}</span>
-          <sgds-icon-button variant="ghost" tone="neutral" name="chevron-right" ariaLabel="Next project" @click="scrollCards('down')"></sgds-icon-button>
+          <sgds-link class="read-more-link" tone="neutral"><a :href="withBase(works[activeIndex].href)" @click.prevent="handleCardClick($event, works[activeIndex].href)">Read more</a></sgds-link>
+          <div class="work-pagination">
+            <sgds-icon-button variant="ghost" tone="neutral" name="chevron-left" ariaLabel="Previous project" @click="scrollCards('up')"></sgds-icon-button>
+            <span class="work-counter sgds:text-caption-md sgds:leading-2-xs sgds:font-subtitle">{{ activeIndex + 1 }} / {{ works.length }}</span>
+            <sgds-icon-button variant="ghost" tone="neutral" name="chevron-right" ariaLabel="Next project" @click="scrollCards('down')"></sgds-icon-button>
+          </div>
         </div>
       </div>
 
@@ -204,7 +208,7 @@ onUnmounted(() => {
   flex-direction: column;
   justify-content: center;
   position: relative;
-  background: rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.55);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   padding: 48px;
@@ -219,15 +223,24 @@ onUnmounted(() => {
 .work-controls {
   display: flex;
   align-items: center;
-  gap: 8px;
+  justify-content: space-between;
   position: absolute;
   bottom: 48px;
+  left: 48px;
   right: 48px;
 }
 
+.read-more-link {
+  display: none;
+}
+
+.work-pagination {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .work-counter {
-  font-size: 13px;
-  font-family: var(--sgds-font-family-subtitle);
   min-width: 40px;
   text-align: center;
 }
@@ -267,13 +280,23 @@ onUnmounted(() => {
     height: auto;
   }
 
-  .work-right {
-    max-height: none;
-    overflow: visible;
+  .work-left {
+    padding: 24px;
+    padding-bottom: 72px;
   }
 
-  .cards-list {
-    padding: 0;
+  .work-controls {
+    bottom: 24px;
+    left: 24px;
+    right: 24px;
+  }
+
+  .read-more-link {
+    display: block;
+  }
+
+  .work-right {
+    display: none;
   }
 }
 </style>

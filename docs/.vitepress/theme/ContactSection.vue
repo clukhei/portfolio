@@ -60,7 +60,7 @@ onUnmounted(() => {
 .contact-left {
   width: 50%;
   flex-shrink: 0;
-  background: rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.55);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   padding: 48px;

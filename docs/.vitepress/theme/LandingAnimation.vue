@@ -18,7 +18,7 @@
             About
           </h2>
           <p ref="bodyRef" class="sgds:text-body-lg sgds:leading-lg" style="opacity: 0;">
-            Self-taught engineer with 5 years experience translating design systems to software libraries. I think in user experience where developers are my users — designing APIs, naming conventions, and migration paths for a design system that scales across government agencies. I do frontend web optimisations and build testing guardrails across every layer — visual regression, accessibility, unit, and end-to-end — for stable releases. Most recently, agentic development has expanded my audience beyond developers to designers, product managers, and non-technical stakeholders, all of whom now build with the system directly.
+            I started in a molecular cell biology lab, genetically engineering genomes and studying cell autophagy — then taught myself to code and never looked back. I am a self-taught engineer with 5 years experience translating design systems into software libraries, designing APIs, naming conventions, and migration paths that scale across government agencies. I build frontend web optimisations and testing guardrails — visual regression, accessibility, unit, and end-to-end — for stable releases. Most recently, agentic development has expanded my audience beyond developers to designers, product managers, and non-technical stakeholders, all of whom now build with the system directly.
           </p>
         </div>
       </div>
@@ -239,7 +239,22 @@ onMounted(() => {
   .hero-left, .hero-right {
     width: 100% !important;
     height: auto;
-    justify-content: flex-start !important;
+    justify-content: center !important;
+  }
+
+  .hero-left {
+    display: flex;
+    align-items: center;
+    justify-content: center !important;
+    min-height: 60vh;
+  }
+
+  .name-block {
+    text-align: center;
+  }
+
+  .title-row {
+    margin: 0 auto;
   }
 
   .landing-name {

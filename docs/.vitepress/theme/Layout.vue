@@ -92,54 +92,61 @@ onMounted(() => {
   // Handle hash on initial load / direct URL
   const hash = window.location.hash?.slice(1);
   if (hash) {
-    const wrapper = document.querySelector(".hs-wrapper");
     const target = document.getElementById(hash);
-    if (wrapper && target) {
-      const panelLeft = target.closest(".hs-track > *")?.offsetLeft || 0;
-      // Wait for landing animation lock to clear, then scroll
+    if (target) {
       setTimeout(() => {
-        wrapper.scrollLeft = panelLeft;
+        if (window.innerWidth < 768) {
+          target.scrollIntoView();
+        } else {
+          const wrapper = document.querySelector(".hs-wrapper");
+          if (wrapper) {
+            const panelLeft = target.closest(".hs-track > *")?.offsetLeft || 0;
+            wrapper.scrollLeft = panelLeft;
+          }
+        }
       }, 100);
     }
   }
 });
+
+function isMobile() {
+  return window.innerWidth < 768;
+}
+
+function scrollToTarget(hash) {
+  const wrapper = document.querySelector(".hs-wrapper");
+  const target = hash ? document.getElementById(hash) : null;
+
+  if (isMobile()) {
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth" });
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  } else {
+    if (wrapper && target) {
+      const panelLeft = target.closest(".hs-track > *")?.offsetLeft || 0;
+      gsap.to(wrapper, { scrollLeft: panelLeft, duration: 0.8, ease: "power1.inOut" });
+    } else if (wrapper) {
+      gsap.to(wrapper, { scrollLeft: 0, duration: 0.8, ease: "power1.inOut" });
+    }
+  }
+}
 
 function handleNavClick(href) {
   const hash = href.split("#")[1];
   const basePath = withBase("/");
   const isHome = window.location.pathname === basePath;
 
-  if (isHome && hash) {
-    // Horizontal scroll to the target panel
-    const wrapper = document.querySelector(".hs-wrapper");
-    const target = document.getElementById(hash);
-    if (wrapper && target) {
-      const panelLeft = target.closest(".hs-track > *")?.offsetLeft || 0;
-      gsap.to(wrapper, { scrollLeft: panelLeft, duration: 0.8, ease: "power1.inOut" });
-      return;
-    }
-  }
-
-  if (isHome && !hash) {
-    // Scroll back to start
-    const wrapper = document.querySelector(".hs-wrapper");
-    if (wrapper) {
-      gsap.to(wrapper, { scrollLeft: 0, duration: 0.8, ease: "power1.inOut" });
-      return;
-    }
+  if (isHome) {
+    scrollToTarget(hash);
+    return;
   }
 
   router.go(basePath);
 
   if (hash) {
-    setTimeout(() => {
-      const wrapper = document.querySelector(".hs-wrapper");
-      const target = document.getElementById(hash);
-      if (wrapper && target) {
-        const panelLeft = target.closest(".hs-track > *")?.offsetLeft || 0;
-        gsap.to(wrapper, { scrollLeft: panelLeft, duration: 0.8, ease: "power1.inOut" });
-      }
-    }, 200);
+    setTimeout(() => scrollToTarget(hash), 200);
   }
 }
 </script>
@@ -154,10 +161,10 @@ function handleNavClick(href) {
 
   <div class="nav-wrapper">
     <nav ref="navRef" class="site-nav">
-      <span class="nav-link" @click="handleNavClick('/')">About</span>
-      <span class="nav-link" @click="handleNavClick('/#work')">Work</span>
-      <span class="nav-link" @click="handleNavClick('/#skills')">Skills</span>
-      <span class="nav-link" @click="handleNavClick('/#articles')">Articles & Contact</span>
+      <span class="nav-link sgds:text-label-md sgds:font-semibold sgds:leading-xs" @click="handleNavClick('/')">About</span>
+      <span class="nav-link sgds:text-label-md sgds:font-semibold sgds:leading-xs" @click="handleNavClick('/#work')">Work</span>
+      <span class="nav-link sgds:text-label-md sgds:font-semibold sgds:leading-xs" @click="handleNavClick('/#skills')">Skills</span>
+      <span class="nav-link sgds:text-label-md sgds:font-semibold sgds:leading-xs" @click="handleNavClick('/#articles')">Articles & Contact</span>
     </nav>
   </div>
   <BlogLayout v-if="frontmatter.layout === 'blog'" :key="route.path" :class="'blog-page'" />
@@ -254,8 +261,6 @@ function handleNavClick(href) {
 .nav-link {
   cursor: pointer;
   color: var(--sgds-body-default);
-  font-weight: 500;
-  font-size: 14px;
   transition: opacity 0.2s ease;
 }
 
