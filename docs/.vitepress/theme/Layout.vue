@@ -80,6 +80,15 @@ onMounted(() => {
     }, { once: true });
   }
 
+  // GitHub Pages SPA redirect: restore path from query string
+  const queryRedirect = window.location.search.match(/^\?\/(.+)$/);
+  if (queryRedirect) {
+    const restored = '/' + queryRedirect[1].replace(/~and~/g, '&');
+    window.history.replaceState(null, '', withBase(restored) + window.location.hash);
+    router.go(withBase(restored));
+    return;
+  }
+
   // Handle hash on initial load / direct URL
   const hash = window.location.hash?.slice(1);
   if (hash) {

@@ -175,7 +175,7 @@ onUnmounted(() => {
             :active="i === activeIndex"
             @click.capture.prevent.stop="handleCardClick($event, work.href)"
           >
-            <a :href="work.href"><span class="sgds:text-display-md sgds:font-bold sgds:tracking-tighter sgds:leading-2-xl">{{ work.title }}</span></a>
+            <a :href="withBase(work.href)" @click.prevent><span class="sgds:text-display-md sgds:font-bold sgds:tracking-tighter sgds:leading-2-xl">{{ work.title }}</span></a>
           </sgds-link>
         </div>
       </div>
